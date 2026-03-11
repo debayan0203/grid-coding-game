@@ -1,15 +1,15 @@
 :root {
-  --accentColor: #c7c7d1;
-  --primaryColor: #2c2c35;
-  --secondaryColor: #454554;
-  --darkColor: #0e0e10;
-  --backgroundColor: #16161a;
-  --shadowColor: #c7c7d140;
+  --accentColor: #ffebcd;       /* soft cream for text & highlights */
+  --primaryColor: #1f1f2e;      /* darker, moody base */
+  --secondaryColor: #3a3a5c;    /* subtle contrasting tone */
+  --darkColor: #0b0b14;         /* deep background for blocks */
+  --backgroundColor: #161623;   /* overall page background */
+  --shadowColor: rgba(255, 235, 205, 0.25); /* light, soft shadows */
 }
 
 @font-face {
-  font-family: "Helvetica Now Display";
-  src: url("/fonts/Helvetica.ttf") format("truetype");
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.ttf") format("truetype");
 }
 
 body {
@@ -17,26 +17,26 @@ body {
   padding: 0;
   box-sizing: border-box;
   background-color: var(--backgroundColor);
-  font-family: "Helvetica Now Display";
+  font-family: "Poppins", sans-serif;
   color: var(--accentColor);
   fill: var(--accentColor);
   -webkit-user-select: none;
   user-select: none;
 }
 
-
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
 }
 
 ::-webkit-scrollbar-thumb {
   width: 1px;
-  background-color: #404040ff;
+  background-color: #5a5a7fff;
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #606060ff;
+  background-color: #7d7daaff;
 }
 
 body,
@@ -48,7 +48,7 @@ html {
 nav {
   height: 80px;
   border-bottom: 1px solid var(--primaryColor);
-  font-family: "Pixelify Sans", sans-serif;
+  font-family: "Poppins", sans-serif;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -62,6 +62,7 @@ nav .logo {
   display: flex;
   align-items: center;
   gap: 22px;
+  font-weight: 600;
 }
 
 nav .options {
@@ -74,6 +75,7 @@ nav .options a {
   color: var(--accentColor);
   text-decoration: none;
   font-size: 24px;
+  font-weight: 500;
 }
 
 nav .options a:hover {
@@ -107,7 +109,7 @@ main .column .codeBlock {
   height: 100%;
   display: flex;
   flex-direction: column;
-  min-height: 230px
+  min-height: 230px;
 }
 
 main .column .codeBlock .topBar {
@@ -151,7 +153,6 @@ main .column .codeBlock .topBar .runButton.active {
   pointer-events: none;
 }
 
-
 main .column .codeBlock .dataContainer {
   height: 100%;
   background-color: var(--darkColor);
@@ -185,11 +186,10 @@ main .column .infoBlock {
   flex-direction: column;
 }
 
-
 main .column .canvasContainer canvas {
   width: 100%;
   height: 100%;
-  background-color: #c7c7d1;
+  background-color: #ffebcd; /* canvas highlight color */
   border-radius: 10px;
 }
 
@@ -232,9 +232,8 @@ main .right {
   transform: translateY(0);
 }
 
-
 /* Smartphones (portrait) ----------- */
-@media only screen and (max-width : 720px) {
+@media only screen and (max-width: 720px) {
   nav .options {
     display: none;
   }
@@ -256,5 +255,4 @@ main .right {
     height: fit-content;
     flex-shrink: 0;
   }
-
 }
